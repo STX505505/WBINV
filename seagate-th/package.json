@@ -1,0 +1,15 @@
+{
+  "name": "seagate-th",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.10.67 preview",
+    "check": "npx --yes hyperframes@0.10.67 check",
+    "render": "npx --yes hyperframes@0.10.67 render",
+    "share": "npx --yes hyperframes@0.10.67 share",
+    "movie": "node render.cjs --movie"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 113,
+    "samples": [
+      6.278,
+      18.833,
+      31.389,
+      43.944,
+      56.5,
+      69.056,
+      81.611,
+      94.167,
+      106.722,
+      112.967
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      6.278,
+      31.389,
+      56.5,
+      81.611,
+      106.722
+    ],
+    "checked": 0,
+    "passed": 0
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.18899999999999917,
+    "samples": 599
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "e4937067-d9fd-4aae-92a0-f24bbe182b82",
+    "revision": "139fedfc-a95d-4e5a-8c61-afe88c384c6c",
+    "report": "C:\\Code\\Me\\Buffett\\seagate-th\\.hyperframes\\artifacts\\checks\\e4937067-d9fd-4aae-92a0-f24bbe182b82.json",
+    "attribution": "recorded-revision"
+  },
+  "_meta": {
+    "version": "0.10.67",
+    "latestVersion": "0.10.74",
+    "updateAvailable": true,
+    "checkedAt": "2026-12-26T10:30:01.440Z",
+    "skillsOutdated": 4,
+    "skillsMissing": 2
+  }
+}

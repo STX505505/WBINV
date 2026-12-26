@@ -1,0 +1,36 @@
+<!doctype html><html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>STX • ทดสอบกระแสเงินสด</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 var(--font-sans,system-ui),sans-serif;color:var(--foreground,#202038);font-variant-numeric:tabular-nums}
+main{max-width:800px;margin:auto;padding:6px 0}h2{font-size:20px;line-height:1.35;margin:0 0 4px}small,footer{display:block;font-size:12px;color:var(--muted-foreground,#52616c)}a{color:inherit}
+section{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:16px 0 8px}label{display:grid;gap:5px;font-size:14px}
+output{font-size:19px;font-weight:650}input{accent-color:var(--chart-2,#087764);width:100%;margin:3px 0}nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}
+button{font:inherit;font-size:13px;padding:5px 10px;border:1px solid var(--border,#c1cacc);border-radius:var(--radius,8px);background:none;color:inherit;cursor:pointer}button[aria-pressed=true]{background:var(--secondary,#e1f3ed);border-color:var(--chart-2,#087764);color:var(--secondary-foreground,#16554e)}
+.bar{display:grid;grid-template-columns:106px minmax(35px,1fr) 62px;align-items:center;gap:8px;margin:7px 0;font-size:13px}.bar b{text-align:right}
+.track{height:16px;background:var(--secondary,#eef1f4);border-radius:4px;overflow:hidden}.fill{display:block;height:100%;background:var(--chart-1,#6280ac);border-radius:4px}#sim{background:var(--chart-2,#087764)}
+p{font-size:14px;margin:14px 0 9px;border-top:1px solid var(--border,#ddd);padding-top:9px}strong{font-size:20px}footer{margin-top:7px}
+</style></head><body><main>
+<h2>Seagate ต้องสร้างเงินสดเท่าไรที่ราคาหุ้น $601.03?</h2>
+<small>ตรึงราคาหุ้นที่ $601.03 แล้วลองปรับรายได้กับสัดส่วนกระแสเงินสดอิสระ (FCF) ต่อรายได้</small>
+<section>
+<label>รายได้ต่อปี (ล้านดอลลาร์)<output id="rev"></output><input aria-label="รายได้ต่อปี" id="sales" type="range" min="10000" max="30000" step="100" value="20000"></label>
+<label>FCF ต่อรายได้<output id="rate"></output><input aria-label="สัดส่วนเงินสดอิสระ" id="margin" type="range" min="5" max="45" step="0.5" value="28"></label>
+</section>
+<nav><button data-case="16000,20">ราคาขายอ่อนลง</button><button data-case="20000,28">ปริมาณเพิ่ม</button><button data-case="24000,35">รักษากำไรได้สูง</button></nav>
+<b>กระแสเงินสดอิสระ (ล้านดอลลาร์)</b>
+<div class="bar">4 ไตรมาสล่าสุด<div class="track"><i class="fill" id="real"></i></div><b>4,157</b></div>
+<div class="bar">กรณีสมมติ<div class="track"><i class="fill" id="sim"></i></div><b id="cash"></b></div>
+<p aria-live="polite">มูลค่าหุ้นรวมคิดเป็น <strong id="ratio"></strong> ของ FCF สมมติ เทียบกับ 33.2 เท่าจากงบจริง<br><span id="threshold"></span></p>
+<footer>แบบจำลองหนึ่งปี ไม่มีราคาเป้าหมาย · <a href="https://investors.seagate.com/stock-information/stock-data/default.aspx">ราคาปิด 24 ธ.ค. 2026</a> × <a href="https://www.sec.gov/Archives/edgar/data/1137789/000113778926000309/stx-20261002.htm">229.71 ล้านหุ้น ณ 2 ต.ค. 2026</a> · FCF จาก <a href="https://investors.seagate.com/news/news-details/2026/Seagate-Technology-Reports-Fiscal-Fourth-Quarter-and-Fiscal-Year-2026-Financial-Results/default.aspx">FY2026</a> และ <a href="https://investors.seagate.com/news/news-details/2026/Seagate-Technology-Reports-Fiscal-First-Quarter-2027-Financial-Results/default.aspx">Q1 FY2027</a></footer>
+</main><script>
+const get=id=>document.getElementById(id), sales=get('sales'),margin=get('margin'), cap=601.03*229.710441, buttons=document.querySelectorAll('button'),fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:1})
+function update(){
+const s=Number(sales.value),m=Number(margin.value),cf=s*m/100,scale=Math.max(cf,4157,cap/25)*1.05
+get('rev').textContent=fmt(s);get('rate').textContent=fmt(m)+'%';get('cash').textContent=fmt(cf)
+get('sim').style.width=cf/scale*100+'%';get('real').style.width=4157/scale*100+'%'
+get('ratio').textContent=(cap/cf).toFixed(1)+' เท่า'
+get('threshold').textContent='ถ้าใช้ 25 เท่าเป็นเกณฑ์ทดสอบ ที่รายได้นี้ต้องมี FCF คิดเป็น '+(cap/25/s*100).toFixed(1)+'% ของรายได้'
+buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.case===s+','+m))
+}
+buttons.forEach(b=>b.onclick=()=>{[sales.value,margin.value]=b.dataset.case.split(',');update()})
+sales.oninput=margin.oninput=update;update()
+</script></body></html>
