@@ -1,0 +1,4 @@
+interface:
+  display_name: "Company Deep Dive TH"
+  short_description: "วิจัยธุรกิจและทำวิดีโอไทยสไตล์ Uber และ Seagate"
+  default_prompt: "ใช้ $company-deep-dive-th ทำ Deep Dive บริษัทที่ระบุ พร้อมบทวิเคราะห์ สตอรีบอร์ด และวิดีโอภาษาไทยแบบ Uber และ Seagate"
