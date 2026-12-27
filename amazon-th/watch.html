@@ -1,0 +1,29 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amazon • แก้วถึงบ้านแล้ว เงินถึงเจ้าของไหม</title>
+<style>
+@font-face{font-family:P;src:url(assets/fonts/ibmplexsansthai.0.ttf)}
+*{box-sizing:border-box}body{background:#fff5d9;color:#202038;font:18px P,sans-serif;margin:0}main{max-width:1440px;margin:0 auto;padding:24px 4%}header{display:flex;gap:25px;align-items:center;flex-wrap:wrap}header img{width:116px}h1{line-height:1.35;font-size:clamp(25px,3vw,42px)}article{display:grid;grid-template-columns:minmax(0,1fr) 300px;align-items:start;gap:24px}video{width:100%;background:#202038;aspect-ratio:16/9;border:4px solid #202038;border-radius:14px;display:block}button{display:flex;align-items:center;gap:15px;width:100%;font:inherit;text-align:left;background:transparent;border:0;border-top:2px solid #202038;color:#202038;cursor:pointer;padding:14px 9px}button[aria-current=true]{background:#ffcc36}button:hover{background:#9ee3db}b{font:700 16px monospace}a{color:#087764}footer{margin-top:14px;display:flex;gap:16px;flex-wrap:wrap}p{margin-top:12px}small{color:#087764}aside{margin-top:16px;border-top:2px solid;padding-top:14px}nav{min-width:0}@media(max-width:930px){article{display:block}header{gap:9px}header img{width:93px}main{padding-top:16px}button{padding:10px}footer{font-size:16px}}
+</style>
+<main><header><img src="assets/amazon.svg" alt="Amazon"><h1>แก้วถึงบ้านแล้ว เงินถึงเจ้าของไหม</h1></header>
+<article><div><video controls playsinline preload="metadata" src="../Amazon-TH.mp4"></video>
+<p>หลักฐานของฉากนี้ &nbsp; <a id="source" target="_blank" rel="noopener"></a></p></div>
+<div><nav aria-label="เลือกตอน"></nav><aside>ภาพเล่าเรื่องภาษาไทย<br>ดนตรีบรรเลง • 6 นาที</aside></div></article>
+<footer><a href="RESEARCH.md">อ่านบทวิเคราะห์</a><a href="storyboard.html">ดูบอร์ดภาพ</a><a href="valuation.html">ลองปรับตัวคูณ</a><a href="../Amazon-TH.mp4" download>บันทึก MP4</a></footer></main>
+<script src="data.js"></script><script src="episode.js"></script>
+<script>
+const movie=document.querySelector('video'),sourceLink=document.querySelector('#source')
+const nav=chapters.map((name,i)=>{
+ const button=document.createElement('button'),stamp=shots[starts[i]].start/30
+ button.innerHTML='<b>'+String(Math.floor(stamp/60)).padStart(2,'0')+':'+String(stamp%60).padStart(2,'0')+'</b>'+name
+ button.onclick=()=>{movie.currentTime=stamp;refresh();movie.play().catch(()=>{})}
+ document.querySelector('nav').append(button);return button
+})
+function refresh(){
+ const shot=shots.findLast(s=>s.start<=movie.currentTime*30)||shots[0],info=facts[shot.evidence]
+ nav.forEach((button,j)=>button.setAttribute('aria-current',String(j===shot.chapter)))
+ sourceLink.textContent=info.source
+ if(info.url)sourceLink.href=info.url
+ else sourceLink.removeAttribute('href')
+}
+movie.ontimeupdate=refresh;refresh()
+</script></html>

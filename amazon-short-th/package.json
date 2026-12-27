@@ -1,0 +1,13 @@
+{
+  "name": "amazon-short-th",
+  "private": true,
+  "scripts": {
+    "proof": "node render.cjs",
+    "check": "npx --yes hyperframes@0.10.67 check --json",
+    "movie": "node render.cjs --movie",
+    "verify": "node render.cjs --verify"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1"
+  }
+}

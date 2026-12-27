@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><title>Amazon • จากแก้วใบเดียวถึงเงินสดของเจ้าของ</title>
+<style>
+@font-face{font-family:P;src:url(assets/fonts/ibmplexsansthai.0.ttf)}
+@font-face{font-family:N;src:url(assets/fonts/number.ttf)}
+body{margin:0}canvas{display:block}
+</style></head><body>
+<main data-composition-id="amazon-th" data-width="1920" data-height="1080" data-start="0" data-duration="360" data-fps="30">
+<canvas id="story" class="clip" data-start="0" data-duration="360" data-track-kind="graphics" data-track-index="0" data-layout-allow-overflow width="1920" height="1080"></canvas>
+<audio class="clip" id="score" data-start="0" data-duration="360" data-track-index="1" src="assets/score.wav"></audio>
+</main>
+<script src="assets/gsap.min.js"></script><script src="data.js"></script>
+<script src="episode.js"></script><script src="film.js"></script>
+<script>
+const ctx=document.querySelector('canvas').getContext('2d'), state={seconds:0}, logo=EP.logo?new Image():null
+if(logo)logo.src=EP.logo
+let ready=false
+function paint(){if(ready)drawFilm(ctx,state.seconds,logo)}
+Promise.all([logo?.decode(),document.fonts.load('86px P'),document.fonts.load('80px N')]).then(()=>{ready=true;paint()})
+const tl=gsap.timeline({paused:true})
+tl.to(state,{seconds:EP.seconds,duration:EP.seconds,ease:'none',onUpdate:paint})
+window.__timelines={"amazon-th":tl}
+</script></body></html>
